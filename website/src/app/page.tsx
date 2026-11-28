@@ -121,6 +121,14 @@ export default async function Home() {
       </main>
 
       <footer>
+        <img
+          className="petrova-line"
+          src="/art/petrova-line.svg"
+          alt="Pixel art of the Petrova Line, a red arc from the Sun to Venus"
+          width={288}
+          height={90}
+        />
+        <p className="hosting">Hosted on Petrova local server, Montreal</p>
         <p className="credit">Built by Eliza with ❤️</p>
         <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
       </footer>

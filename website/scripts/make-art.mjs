@@ -298,3 +298,61 @@ function crate() {
 writeFileSync("public/art/island.svg", render(island(), machinery));
 writeFileSync("public/art/blocks.svg", render(crate()));
 writeFileSync("src/app/icon.svg", render(new Map([["0,0,0", "grass"]])));
+
+/* Footer: a nod to the Petrova Line, an arc of light from the Sun to Venus. */
+function petrovaLine() {
+  const P = 3; // pixel size
+  const pixel = (x, y, fill, extra = "") =>
+    `<rect x="${x * P}" y="${y * P}" width="${P}" height="${P}" fill="${fill}"${extra}/>`;
+
+  const disc = (cx, cy, r, colorAt) => {
+    let shapes = "";
+    for (let x = -r; x <= r; x++)
+      for (let y = -r; y <= r; y++)
+        if (Math.hypot(x, y) <= r + 0.35) shapes += pixel(cx + x, cy + y, colorAt(x, y));
+    return shapes;
+  };
+
+  // Quadratic curve from the Sun to Venus, bowing upwards.
+  const [from, bend, to] = [[12, 20], [48, -4], [86, 15]];
+  const at = (t, i) => (1 - t) ** 2 * from[i] + 2 * (1 - t) * t * bend[i] + t ** 2 * to[i];
+
+  const glow = new Map();
+  const core = new Map();
+  for (let t = 0; t <= 1; t += 0.004) {
+    const x = Math.round(at(t, 0));
+    const y = Math.round(at(t, 1));
+    core.set(`${x},${y}`, [x, y]);
+    for (const dy of [-1, 1]) glow.set(`${x},${y + dy}`, [x, y + dy]);
+  }
+
+  let line = "";
+  for (const [key, [x, y]] of glow) {
+    if (!core.has(key)) line += pixel(x, y, "#c21f3a", ' opacity=".4"');
+  }
+  for (const [x, y] of core.values()) line += pixel(x, y, "#ff4d5e");
+
+  // Loose specks drifting around the line, twinkling out of step.
+  for (let i = 0; i < 34; i++) {
+    const t = 0.04 + random() * 0.92;
+    const offset = (random() < 0.5 ? -1 : 1) * (2 + random() * 2);
+    const color = random() < 0.3 ? "#ffb0a8" : "#ff4d5e";
+    line += pixel(
+      Math.round(at(t, 0)),
+      Math.round(at(t, 1) + offset),
+      color,
+      ` class="speck" style="animation-delay:${(-random() * 3).toFixed(2)}s"`,
+    );
+  }
+
+  const sun = disc(10, 20, 8, (x, y) => {
+    const d = Math.hypot(x + 2, y + 2);
+    return d < 4 ? "#fff3b0" : d < 8 ? "#ffd23f" : "#f29b1d";
+  });
+  const venus = disc(88, 15, 4, (x, y) => (x + y > 2 ? "#b98a4e" : y === -1 || y === 2 ? "#d9b274" : "#f0d59a"));
+
+  const style = `<style>.speck{animation:twinkle 3s ease-in-out infinite}@keyframes twinkle{50%{opacity:.15}}@media (prefers-reduced-motion:reduce){.speck{animation:none}}</style>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="288" height="90" viewBox="0 0 288 90" shape-rendering="crispEdges">${style}${line}${sun}${venus}</svg>\n`;
+}
+
+writeFileSync("public/art/petrova-line.svg", petrovaLine());

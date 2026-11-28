@@ -479,6 +479,27 @@ dt {
   color: #dbe7f7;
 }
 
+.shaders {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid #ffffff26;
+  color: #dbe7f7;
+}
+
+.shaders strong {
+  color: #fff;
+}
+
+.shaders ul {
+  margin: 0.75rem 0;
+  padding-left: 1.25rem;
+}
+
+.shaders a {
+  color: #fff;
+  font-weight: 700;
+}
+
 /* Blue block-patterned feature band */
 .band {
   padding: 5rem 0;

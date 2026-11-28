@@ -79,6 +79,42 @@ export default async function Home() {
                   Download Prism Launcher
                 </a>
               </div>
+
+              <div className="shaders">
+                <p>
+                  <strong>Shaders (experimental):</strong> Shader support is possible but
+                  experimental, so it isn&apos;t part of the modpack. If you want to use shaders,
+                  install:
+                </p>
+                <ul>
+                  <li>
+                    <a href={SITE.shaderLinks.sodium} target="_blank" rel="noopener noreferrer">
+                      Sodium 0.8.12
+                    </a>
+                  </li>
+                  <li>
+                    <a href={SITE.shaderLinks.iris} target="_blank" rel="noopener noreferrer">
+                      Latest Iris beta
+                    </a>
+                  </li>
+                  <li>
+                    <a href={SITE.shaderLinks.irisFix} target="_blank" rel="noopener noreferrer">
+                      Aeronautics Iris Fix
+                    </a>
+                  </li>
+                </ul>
+                <p>
+                  I advise using Complementary Shaders (
+                  <a href={SITE.shaderLinks.complementaryReimagined} target="_blank" rel="noopener noreferrer">
+                      Reimagined
+                    </a>{" "}
+                  or{" "}
+                  <a href={SITE.shaderLinks.complementaryUnbound} target="_blank" rel="noopener noreferrer">
+                      Unbound
+                    </a>
+                  ).
+                </p>
+              </div>
             </div>
           </div>
         </section>
